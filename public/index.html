@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>投流咨询登记</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#effdf6',
+                100: '#d8f8e8',
+                200: '#b4efd2',
+                500: '#12b76a',
+                600: '#039855',
+                700: '#027a48'
+              }
+            },
+            boxShadow: {
+              soft: '0 20px 40px rgba(16, 24, 40, 0.08)'
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <div class="relative isolate overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(18,183,106,0.18),_transparent_55%),radial-gradient(circle_at_80%_20%,_rgba(34,197,94,0.08),_transparent_40%)]"></div>
+
+      <main class="mx-auto flex min-h-screen w-full max-w-6xl items-center px-4 py-10 sm:px-6 lg:px-8">
+        <section class="grid w-full gap-8 lg:grid-cols-5 lg:gap-12">
+          <div class="lg:col-span-2 lg:pt-8">
+            <p class="inline-flex items-center rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold tracking-wide text-brand-700">
+              投流获客咨询
+            </p>
+            <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              一次登记，快速获得投流落地建议
+            </h1>
+            <p class="mt-4 text-base leading-7 text-slate-600">
+              告诉我们你的来源渠道、核心疑问和联系方式，顾问会根据你的业务阶段给出可执行建议。
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>
+                覆盖起号、素材、预算分配与转化链路
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>
+                支持快手/抖音投放场景诊断
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>
+                提交后尽快与您取得联系
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+              <div class="border-b border-slate-200 pb-5">
+                <h2 class="text-xl font-semibold text-slate-900">填写咨询信息</h2>
+                <p class="mt-1 text-sm text-slate-500">请完整填写以下内容，便于我们快速响应。</p>
+              </div>
+
+              <form id="consultForm" class="mt-6 space-y-6" novalidate>
+                <div>
+                  <label class="text-sm font-medium text-slate-900">1. 您是通过什么渠道找到我们的？</label>
+                  <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <label class="group flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-3 transition hover:border-brand-300 hover:bg-brand-50/40 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                      <input class="h-4 w-4 border-slate-300 text-brand-600 focus:ring-brand-500" type="radio" name="channel" value="快手" checked />
+                      <span class="ml-3 text-sm font-medium text-slate-700">快手</span>
+                    </label>
+                    <label class="group flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-3 transition hover:border-brand-300 hover:bg-brand-50/40 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                      <input class="h-4 w-4 border-slate-300 text-brand-600 focus:ring-brand-500" type="radio" name="channel" value="抖音" />
+                      <span class="ml-3 text-sm font-medium text-slate-700">抖音</span>
+                    </label>
+                    <label class="group flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-3 transition hover:border-brand-300 hover:bg-brand-50/40 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                      <input class="h-4 w-4 border-slate-300 text-brand-600 focus:ring-brand-500" type="radio" name="channel" value="其他" />
+                      <span class="ml-3 text-sm font-medium text-slate-700">其他</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="question" class="text-sm font-medium text-slate-900">2. 您想咨询什么问题？</label>
+                  <textarea
+                    id="question"
+                    name="question"
+                    rows="5"
+                    required
+                    placeholder="例如：预算如何分配、起号阶段如何投放、素材方向怎么选..."
+                    class="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                  ></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="phone" class="text-sm font-medium text-slate-900">3. 留下您的联系方式 - 电话</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="text"
+                      placeholder="请输入电话"
+                      class="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                    />
+                  </div>
+                  <div>
+                    <label for="wechat" class="text-sm font-medium text-slate-900">3. 留下您的联系方式 - 微信号</label>
+                    <input
+                      id="wechat"
+                      name="wechat"
+                      type="text"
+                      placeholder="请输入微信号"
+                      class="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                    />
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    class="inline-flex w-full items-center justify-center rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                  >
+                    提交咨询
+                  </button>
+                  <p id="result" class="mt-3 min-h-6 text-sm font-medium" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById('consultForm');
+      const result = document.getElementById('result');
+
+      function setStatus(text, type) {
+        result.textContent = text;
+        if (type === 'success') {
+          result.className = 'mt-3 min-h-6 text-sm font-medium text-brand-700';
+          return;
+        }
+
+        if (type === 'error') {
+          result.className = 'mt-3 min-h-6 text-sm font-medium text-rose-600';
+          return;
+        }
+
+        result.className = 'mt-3 min-h-6 text-sm font-medium text-slate-500';
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        setStatus('正在提交，请稍候...', 'idle');
+
+        const formData = new FormData(form);
+        const payload = {
+          channel: formData.get('channel'),
+          question: formData.get('question') || '',
+          phone: formData.get('phone') || '',
+          wechat: formData.get('wechat') || ''
+        };
+
+        try {
+          const response = await fetch('/api/consultations', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            setStatus(data.message || '提交失败，请稍后重试。', 'error');
+            return;
+          }
+
+          setStatus(data.message || '提交成功。', 'success');
+          form.reset();
+          form.querySelector('input[name="channel"][value="快手"]').checked = true;
+        } catch (error) {
+          setStatus('网络异常，请稍后重试。', 'error');
+        }
+      });
+    </script>
+  </body>
+</html>
